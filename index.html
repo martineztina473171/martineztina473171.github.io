@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <title>苦力怕论坛|我的世界玩家社区_资源下载</title>
+    <meta name="description" content="苦力怕论坛是专为我的世界玩家打造的中文社区平台，聚合海量游戏资源、实用攻略与活跃玩家互动。在这里你可以自由下载模组、分享建筑作品、参与讨论交流，轻松找到志同道合的伙伴，开启无限创造的沙盒冒险之旅！">
+    <meta name="keywords" content="苦力怕论坛,我的世界,MC玩家社区,资源下载,游戏攻略,模组分享,苦力怕论坛官网">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ==================== 全局变量 ==================== */
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --primary-light: #2dd4bf;
+            --primary-bg: #f0fdfa;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+            --text-light: #94a3b8;
+            --radius: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 6px 30px rgba(13, 148, 136, 0.08);
+            --shadow-hover: 0 12px 40px rgba(13, 148, 136, 0.16);
+            --font-size: 17px;
+            --line-height: 1.9;
+            --nav-height: 64px;
+            --container-width: 1200px;
+        }
+        /* ==================== Reset & Base ==================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+            font-size: var(--font-size);
+            line-height: var(--line-height);
+            color: var(--text-dark);
+            background-color: var(--primary-bg);
+            background-image: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 50%, #f0fdfa 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            animation: pageFadeIn 0.8s ease-out;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ==================== 粒子背景 ==================== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ==================== 滚动进度条 ==================== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            z-index: 9999;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            width: 0;
+            transition: width 0.2s ease-out;
+        }
+        /* ==================== 导航栏 ==================== */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.82);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+        .nav-inner {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .nav-logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-gray);
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+        .nav-menu a:hover {
+            color: var(--primary-dark);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+        }
+        /* ==================== Banner ==================== */
+        .banner {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            background: var(--primary-bg);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 20% 50%, rgba(45, 212, 191, 0.2), transparent),
+                radial-gradient(ellipse 60% 40% at 85% 30%, rgba(13, 148, 136, 0.15), transparent);
+            display: flex;
+            align-items: center;
+            padding: calc(var(--nav-height) + 40px) 0 40px;
+            overflow: hidden;
+        }
+        .banner-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 560px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border-radius: 30px;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            margin-bottom: 20px;
+        }
+        .banner-tag .arrow {
+            color: var(--primary);
+            font-size: 18px;
+            line-height: 1;
+        }
+        .banner-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .banner-subtitle {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-gray);
+            margin-bottom: 24px;
+            max-width: 480px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .banner-tag-item {
+            background: rgba(13, 148, 136, 0.1);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            border: 1px solid rgba(13, 148, 136, 0.15);
+        }
+        .banner-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(13, 148, 136, 0.3);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--primary-dark);
+            border: 1.5px solid rgba(13, 148, 136, 0.4);
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-secondary:hover {
+            background: rgba(13, 148, 136, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        /* Banner右侧窗口 */
+        .banner-right {
+            flex: 1;
+            max-width: 520px;
+            position: relative;
+        }
+        .browser-window {
+            background: #1e293b;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.3);
+            overflow: hidden;
+            transition: transform 0.4s ease;
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+        .browser-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #334155;
+        }
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .browser-dot:nth-child(1) {
+            background: #f87171;
+        }
+        .browser-dot:nth-child(2) {
+            background: #fbbf24;
+        }
+        .browser-dot:nth-child(3) {
+            background: #34d399;
+        }
+        .browser-address {
+            flex: 1;
+            background: #1e293b;
+            border-radius: 8px;
+            height: 24px;
+            margin-left: 10px;
+            font-size: 12px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+        }
+        .browser-body {
+            display: flex;
+            gap: 0;
+            background: #0f172a;
+            min-height: 280px;
+        }
+        .browser-sidebar {
+            width: 80px;
+            background: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 8px;
+            gap: 18px;
+        }
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-text {
+            font-size: 10px;
+            color: #94a3b8;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .browser-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            gap: 16px;
+        }
+        .ring-label {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: -8px;
+        }
+        .browser-data {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 140px;
+            justify-content: center;
+        }
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .data-label {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        .data-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+        .data-value .up {
+            color: #34d399;
+            font-size: 11px;
+            margin-left: 2px;
+        }
+        .browser-statusbar {
+            background: #334155;
+            padding: 6px 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+        @media (max-width: 900px) {
+            .banner-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .banner-right {
+                max-width: 100%;
+            }
+            .banner-title {
+                font-size: 32px;
+            }
+        }
+        /* ==================== 通用Section样式 ==================== */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 0;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .section-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .section-header .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+        .section-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-divider {
+            width: 48px;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--primary);
+            margin: 20px auto 0;
+        }
+        /* ==================== 核心优势 ==================== */
+        .advantage {
+            background: transparent;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .advantage-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-pill);
+            padding: 38px 32px 36px;
+            box-shadow: var(--shadow);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.35s ease;
+            text-align: center;
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(13, 148, 136, 0.2);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #fff;
+        }
+        .advantage-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .advantage-desc {
+            font-size: 15px;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+        @media (max-width: 900px) {
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ==================== 精选视频 ==================== */
+        .video-section {
+            background: rgba(255, 255, 255, 0.6);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.35s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(13, 148, 136, 0.2);
+        }
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-thumbnail .cat-label {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--primary);
+            font-size: 18px;
+            padding-left: 3px;
+        }
+        .play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--primary);
+            color: #fff;
+        }
+        .video-duration {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+        }
+        .video-info {
+            padding: 20px 20px 18px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 14px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        @media (max-width: 900px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ==================== 相关资讯 ==================== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px 24px 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+            transition: all 0.35s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(13, 148, 136, 0.2);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.5;
+            height: 54px;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+        .news-link {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+            text-decoration: none;
+            margin-top: auto;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .news-link:hover {
+            color: var(--primary);
+        }
+        @media (max-width: 900px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        /* ==================== FAQ ==================== */
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 24px 28px;
+            transition: all 0.35s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .faq-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            user-select: none;
+        }
+        .faq-question i {
+            color: var(--primary);
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .faq-toggle {
+            margin-left: auto;
+            color: var(--text-light);
+            transition: transform 0.3s;
+            font-size: 18px;
+        }
+        .faq-item.open .faq-toggle {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 600px;
+        }
+        .faq-answer-inner {
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .faq-point {
+            position: relative;
+            padding-left: 20px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-gray);
+        }
+        .faq-point::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+        /* ==================== 评论模块 ==================== */
+        .comment-wrapper {
+            display: flex;
+            gap: 32px;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+        .comment-form {
+            width: 340px;
+            flex-shrink: 0;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+            background: #fff;
+            margin-bottom: 16px;
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary);
+        }
+        .comment-form textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-submit {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .comment-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            max-height: 600px;
+            overflow-y: auto;
+            position: relative;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .comment-item {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+        }
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            font-weight: 700;
+        }
+        .comment-username {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tag-row {
+            margin-bottom: 8px;
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 12px;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+        .comment-content {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+        .comment-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .comment-reply-btn {
+            font-size: 13px;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            background: #f8fafc;
+            border: none;
+        }
+        .comment-reply-btn:hover {
+            background: #e2e8f0;
+            color: var(--text-dark);
+        }
+        .comment-stats {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .comment-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-loadmore {
+            text-align: center;
+            padding: 20px 0 4px;
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .comment-loadmore i {
+            color: var(--primary);
+            animation: bounceDown 1.5s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        @media (max-width: 900px) {
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form {
+                width: 100%;
+            }
+        }
+        /* ==================== 页脚 ==================== */
+        .site-footer {
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 40px 0 30px;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 40px;
+        }
+        .site-footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+        .site-footer .footer-content {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .site-footer .copyright {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        .site-footer .disclaimer {
+            font-size: 13px;
+            color: #64748b;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+        /* ==================== Toast ==================== */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.4s ease;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .toast-msg.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子画布 -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- ==================== 全局固定导航栏 ==================== -->
+    <nav class="site-nav" id="siteNav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="nav-logo-icon">
+                    <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="28" height="28" rx="6" fill="transparent" stroke="#fff" stroke-width="1.5" />
+                        <rect x="7" y="9" width="7" height="8" rx="1.5" fill="#064e3b" />
+                        <rect x="18" y="9" width="7" height="8" rx="1.5" fill="#064e3b" />
+                        <rect x="7" y="22" width="5" height="4" rx="1" fill="#064e3b" />
+                        <rect x="13" y="18" width="6" height="3" rx="1" fill="#064e3b" />
+                        <rect x="20" y="22" width="5" height="4" rx="1" fill="#064e3b" />
+                    </svg>
+                </span>
+                <span class="nav-logo-text">苦力怕论坛</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#section-banner">首页</a></li>
+                <li><a href="#section-advantage">核心优势</a></li>
+                <li><a href="#section-video">精选视频</a></li>
+                <li><a href="#section-news">相关资讯</a></li>
+                <li><a href="#section-faq">常见问题</a></li>
+                <li><a href="#section-comment">评论留言</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- ==================== 首屏 Banner 区 ==================== -->
+    <header id="section-banner" class="banner">
+        <div class="banner-container">
+            <div class="banner-left">
+                <span class="banner-tag">
+                    <span class="arrow">→</span> 全新版本已上线，立即体验
+                </span>
+                <h1 class="banner-title">苦力怕论坛<br>我的世界玩家聚集地</h1>
+                <p class="banner-subtitle">这里是中文玩家最活跃的我的世界社区，汇聚数百万热爱创意的玩家。海量资源、深度攻略、趣味社交，一切尽在苦力怕论坛。</p>
+                <div class="banner-tags">
+                    <span class="banner-tag-item">资源下载</span>
+                    <span class="banner-tag-item">攻略分享</span>
+                    <span class="banner-tag-item">模组推荐</span>
+                    <span class="banner-tag-item">玩家交流</span>
+                </div>
+                <div class="banner-buttons">
+                    <a href="#section-comment" class="btn-primary">立即加入</a>
+                    <a href="#section-advantage" class="btn-secondary">浏览资源</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="browser-window">
+                    <div class="browser-top">
+                        <span class="browser-dot"></span>
+                        <span class="browser-dot"></span>
+                        <span class="browser-dot"></span>
+                        <span class="browser-address">▢ www.kulipaluntan.com</span>
+                    </div>
+                    <div class="browser-body">
+                        <div class="browser-sidebar">
+                            <div class="sidebar-logo">
+                                <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                                    <rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="#fff" stroke-width="1.5" />
+                                    <rect x="7" y="9" width="7" height="8" rx="1.5" fill="#064e3b" />
+                                    <rect x="18" y="9" width="7" height="8" rx="1.5" fill="#064e3b" />
+                                    <rect x="7" y="22" width="5" height="4" rx="1" fill="#064e3b" />
+                                    <rect x="13" y="18" width="6" height="3" rx="1" fill="#064e3b" />
+                                    <rect x="20" y="22" width="5" height="4" rx="1" fill="#064e3b" />
+                                </svg>
+                            </div>
+                            <span class="sidebar-text">苦力怕<br>论坛</span>
+                        </div>
+                        <div class="browser-main">
+                            <svg viewBox="0 0 100 100" width="120" height="120">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#334155" stroke-width="6" />
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#2dd4bf" stroke-width="6"
+                                stroke-dasharray="251.2" stroke-dashoffset="75.36" stroke-linecap="round"
+                                transform="rotate(-90 50 50)">
+                                <animate attributeName="stroke-dashoffset" from="251.2" to="75.36" dur="3s" fill="freeze" />
+                            </circle>
+                            <text x="50" y="54" text-anchor="middle" fill="#f1f5f9" font-size="16" font-weight="700">78%</text>
+                            <text x="50" y="70" text-anchor="middle" fill="#94a3b8" font-size="9">活跃度</text>
+                        </svg>
+                        <span class="ring-label">本月社区活跃度</span>
+                    </div>
+                    <div class="browser-data">
+                        <div class="data-item">
+                            <span class="data-label">注册用户</span>
+                            <span class="data-value">128<em class="up">万+</em></span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">每日访客</span>
+                            <span class="data-value">8.6<em class="up">万</em></span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">资源总数</span>
+                            <span class="data-value">45.7<em class="up">万</em></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="browser-statusbar">
+                    <span>● 在线中</span>
+                    <span>版本 v3.2.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- ==================== 核心优势模块 ==================== -->
+<section id="section-advantage" class="advantage">
+    <div class="container">
+        <div class="section-header">
+            <h2>核心优势</h2>
+            <p class="section-subtitle">一站式我的世界社区体验，满足你的所有探索需求</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="advantage-title">活跃玩家社区</h3>
+                <p class="advantage-desc">聚集百万我的世界玩家，随时随地进行游戏讨论、经验交流与创意分享，共同构建开放繁荣的MC玩家生态圈。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3 class="advantage-title">海量资源宝库</h3>
+                <p class="advantage-desc">持续收录并更新游戏模组、地图存档、材质包及光影配置等资源，满足不同版本、不同玩法玩家的全方位需求。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 class="advantage-title">专业攻略指南</h3>
+                <p class="advantage-desc">从新手入门到进阶高手，提供覆盖生存、建筑、红石、模组开发等领域的深度图文视频教程，助力玩家快速成长。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="advantage-title">安全下载保障</h3>
+                <p class="advantage-desc">论坛实行严格资源审核机制，人工排查潜在风险文件，确保每份上传资源安全可靠，为玩家下载提供安心保障。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3 class="advantage-title">实时资讯推送</h3>
+                <p class="advantage-desc">第一时间同步我的世界游戏更新动态、官方活动信息及社区热点事件，让你始终走在版本潮流的最前列。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <h3 class="advantage-title">新手友好环境</h3>
+                <p class="advantage-desc">专设新手入门指导专区、问答板块及导师制度，无论初次接触还是回归玩家，都能快速融入社区找到归属感。</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== 精选视频模块 ==================== -->
+<section id="section-video" class="video-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>精选<span class="highlight">视频</span>推荐</h2>
+            <p class="section-subtitle">为你挑选最热门的我的世界实战教程与趣味视频</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg, #065f46, #10b981);">
+                    <span class="cat-label"><i class="fas fa-book"></i> 新手入门</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">12:30</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">苦力怕生存指南：新手上路</h3>
+                    <p class="video-desc">从零开始学习我的世界基本生存技巧，掌握资源收集、基地建设与怪物防御。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 12.4万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 3.2千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">推荐</span>
+                        <span class="tag">生存</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg, #7c3aed, #c084fc);">
+                    <span class="cat-label"><i class="fas fa-microchip"></i> 红石科技</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">18:45</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">红石科技进阶：自动农场</h3>
+                    <p class="video-desc">手把手教你打造全自动农作物收割机，轻松实现食物自由。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 8.7万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 2.1千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag">红石</span>
+                        <span class="tag-video">进阶</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg, #ea580c, #fbbf24);">
+                    <span class="cat-label"><i class="fas fa-paint-brush"></i> 建筑大师</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">25:20</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">建筑大师课堂：现代化别墅</h3>
+                    <p class="video-desc">从设计图纸到细节装饰，完整呈现一座现代风格海边别墅的建设全过程。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 15.2万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 4.5千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">热门</span>
+                        <span class="tag">建筑</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg, #0e7490, #22d3ee);">
+                    <span class="cat-label"><i class="fas fa-download"></i> 模组教程</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">09:15</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">模组安装教程：Forge入门</h3>
+                    <p class="video-desc">详解Forge安装步骤、模组文件放置及常见问题排查，轻松扩展游戏内容。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 6.9万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 1.8千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag">模组</span>
+                        <span class="tag">教学</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg, #be123c, #fb7185);">
+                    <span class="cat-label"><i class="fas fa-server"></i> 服务器架设</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">34:10</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">服务器搭建指南：联机畅玩</h3>
+                    <p class="video-desc">从建服准备到端口映射，带你打造一个稳定的私人联机服务器。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 4.3万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 1.2千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag-video">干货</span>
+                        <span class="tag">联机</span>
+                    </div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg, #4d7c0f, #a3e635);">
+                    <span class="cat-label"><i class="fas fa-map"></i> 地图推荐</span>
+                    <div class="play-btn"><i class="fas fa-play"></i></div>
+                    <span class="video-duration">14:50</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">经典地图推荐：恐怖与探险</h3>
+                    <p class="video-desc">盘点几款值得一试的恐怖解谜与风景观赏类地图，丰富游戏体验。</p>
+                    <div class="video-meta">
+                        <span><i class="fas fa-eye"></i> 9.8万</span>
+                        <span><i class="fas fa-thumbs-up"></i> 2.7千</span>
+                    </div>
+                    <div class="video-tags">
+                        <span class="tag">地图</span>
+                        <span class="tag-video">精选</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== 相关资讯模块 ==================== -->
+<section id="section-news" class="news-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>相关资讯</h2>
+            <p class="section-subtitle">及时掌握苦力怕论坛与我的世界最新动态</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="news-grid" id="newsGrid">
+            <!-- 资讯卡片数据由JS动态生成日期 -->
+        </div>
+    </div>
+</section>
+<!-- ==================== 常见问题模块 ==================== -->
+<section id="section-faq" class="faq-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>常见问题</h2>
+            <p class="section-subtitle">你想知道的关于苦力怕论坛的一切</p>
+        </div>
+        <div class="faq-list" id="faqList">
+            <div class="faq-item open">
+                <div class="faq-question">
+                    <i class="fas fa-info-circle"></i>
+                    <span>苦力怕论坛是什么平台？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p class="faq-point">苦力怕论坛是国内知名的我的世界玩家中文社区平台，汇聚大量MC爱好者。</p>
+                        <p class="faq-point">论坛提供资源下载、攻略分享、建筑展示、红石研究等多元板块。</p>
+                        <p class="faq-point">社区以"苦力怕"为名，向我的世界经典角色致敬，辨识度极高。</p>
+                        <p class="faq-point">支持玩家自由发帖交流，营造开放包容的讨论氛围。</p>
+                        <p class="faq-point">已累计服务数百万玩家，成为国内MC社区领域的重要平台。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-download"></i>
+                    <span>如何在苦力怕论坛下载模组？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p class="faq-point">用户需注册并登录论坛账号后方可访问下载资源。</p>
+                        <p class="faq-point">进入"资源分享"板块可通过搜索或分类浏览查找模组。</p>
+                        <p class="faq-point">下载前可参考其他玩家的评分和评论，选择高质量文件。</p>
+                        <p class="faq-point">论坛对上传文件进行安全检测，确保无恶意代码。</p>
+                        <p class="faq-point">若遇到下载问题，可在帖子下方留言求助或私信作者。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-globe"></i>
+                    <span>苦力怕论坛支持哪些版本内容？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p class="faq-point">论坛涵盖我的世界Java版与基岩版的全版本攻略。</p>
+                        <p class="faq-point">提供从1.7.10到最新快照版的模组、地图、光影资源。</p>
+                        <p class="faq-point">设有版本特定专区，方便玩家检索对应版本的资源。</p>
+                        <p class="faq-point">及时更新版本迁移指南，帮助玩家平滑过渡升级。</p>
+                        <p class="faq-point">支持玩家按版本筛选资讯和教程，提高检索效率。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-coins"></i>
+                    <span>苦力怕论坛的积分如何获取？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p class="faq-point">每日签到可获基础积分，连续签到有额外奖励加成。</p>
+                        <p class="faq-point">发布优质主题帖可获得版主加分和会员投票奖励。</p>
+                        <p class="faq-point">回复他人帖子也能获取少量积分，鼓励互动交流。</p>
+                        <p class="faq-point">参与论坛各类活动有机会获得大量积分和稀有徽章。</p>
+                        <p class="faq-point">积分可用于兑换头像框、签名档等个性装扮道具。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-server"></i>
+                    <span>苦力怕论坛的服务器如何加入？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p class="faq-point">论坛设有服务器展示板块，玩家可浏览各类生存和创造服。</p>
+                        <p class="faq-point">入驻服务器需查看帖子内提供的IP地址和端口信息。</p>
+                        <p class="faq-point">部分服务器设置了白名单机制，需要提前申请审核。</p>
+                        <p class="faq-point">推荐先阅读玩家评价，了解服务器规则和社区氛围。</p>
+                        <p class="faq-point">论坛定期开展优质服务器推荐专题，帮助玩家快速选择。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-user-check"></i>
+                    <span>苦力怕论坛为何需要实名注册？</span>
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p class="faq-point">实名注册有助于营造安全可靠的社区交流环境。</p>
+                        <p class="faq-point">可以遏制恶意灌水、广告入侵和人身攻击等不良行为。</p>
+                        <p class="faq-point">实名用户发布的内容更具公信力，提升资源分享质量。</p>
+                        <p class="faq-point">验证通过后享有更多社区权限，如资源下载和帖子编辑。</p>
+                        <p class="faq-point">论坛严格保护用户隐私，实名信息仅用于平台安全审核。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== 评论留言模块 ==================== -->
+<section id="section-comment" class="comment-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>用户留言</h2>
+            <p class="section-subtitle">来自社区玩家的真实声音</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="comment-wrapper">
+            <div class="comment-form">
+                <h3 style="font-size:18px;margin-bottom:16px;">发布留言</h3>
+                <input type="text" placeholder="你的昵称" maxlength="20" id="commentNickname">
+                <textarea placeholder="写下你对本站剧集、功能的看法与建议..." id="commentContent"></textarea>
+                <button class="comment-submit" onclick="submitComment()">
+                    <i class="fas fa-arrow-up"></i> 发布留言
+                </button>
+            </div>
+            <div class="comment-list-wrap">
+                <div id="commentList"></div>
+                <div class="comment-loadmore">
+                    <span>向下滑动查看更多留言</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ==================== 页脚模块 ==================== -->
+<footer class="site-footer">
+    <div class="footer-content">
+        <p class="copyright">© 2026 苦力怕论坛 版权所有</p>
+        <p class="disclaimer">本站为我的世界玩家社区，与Mojang Studios及Microsoft无任何官方隶属关系。游戏素材版权归原开发者所有。本站所有内容仅供学习交流使用，请勿用于商业用途。用户发布的内容仅代表其个人观点，本站不承担相关法律责任。若涉及侵权，请通过页面底部联系方式与本站联系，我们将在收到通知后及时处理。</p>
+    </div>
+</footer>
+<!-- ==================== Toast 提示 ==================== -->
+<div class="toast-msg" id="toastMsg"></div>
+<!-- ==================== 结构化数据 Schema ==================== -->
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [{
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "苦力怕论坛是什么平台？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "苦力怕论坛是专注于我的世界的玩家中文社区，提供资源下载、攻略分享、建筑展示等多元板块。社区以苦力怕为名致敬游戏经典角色，已累计服务数百万玩家。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "如何在苦力怕论坛下载模组？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "用户需注册并登录论坛账号后，进入资源分享板块搜索所需模组，参考评分选择高质量文件下载。论坛对上传文件进行安全检测，确保资源安全。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "苦力怕论坛支持哪些版本内容？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "论坛涵盖我的世界Java版与基岩版的全版本攻略，提供从1.7.10到最新快照版的模组、地图、光影资源，并设有版本特定专区。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "苦力怕论坛的积分如何获取？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "每日签到可获基础积分，发布优质主题帖可获得版主加分，回复帖子也能获取少量积分。参与论坛活动有机会获得大量积分和稀有徽章。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "苦力怕论坛的服务器如何加入？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "玩家可在论坛的服务器展示板块浏览各类服务器，查看帖子内提供的IP地址和端口信息，部分服务器设置了白名单机制需要提前申请审核。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "苦力怕论坛为何需要实名注册？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "实名注册有助于营造安全可靠的社区交流环境，遏制恶意灌水、广告入侵等不良行为。实名用户发布的内容更具公信力，论坛严格保护用户隐私。"
+                }
+            }]
+        }, {
+            "@type": "VideoObject",
+            "name": "苦力怕生存指南：新手上路",
+            "description": "从零开始学习我的世界基本生存技巧，掌握资源收集、基地建设与怪物防御。",
+            "thumbnailUrl": "https://www.kulipaluntan.com/thumbnail/survival-guide.jpg",
+            "uploadDate": "2026-01-10",
+            "contentUrl": "https://www.kulipaluntan.com/video/survival-guide"
+        }, {
+            "@type": "VideoObject",
+            "name": "红石科技进阶：自动农场",
+            "description": "手把手教你打造全自动农作物收割机，轻松实现食物自由。",
+            "thumbnailUrl": "https://www.kulipaluntan.com/thumbnail/redstone-farm.jpg",
+            "uploadDate": "2026-01-12",
+            "contentUrl": "https://www.kulipaluntan.com/video/redstone-farm"
+        }, {
+            "@type": "Article",
+            "headline": "苦力怕论坛全新版本上线，解锁更多互动玩法",
+            "datePublished": "2026-01-18",
+            "description": "苦力怕论坛迎来重大版本更新，新增个性化主页、勋章系统及更高效的资源检索功能。",
+            "author": {
+                "@type": "Organization",
+                "name": "苦力怕论坛"
+            }
+        }]
+    }
+</script>
+<!-- ==================== 自定义 JS 脚本 ==================== -->
+<script src="https://kit.fontawesome.com/d83a0b8b0a.js" crossorigin="anonymous">
+</script>
+<script>
+    // ==================== 粒子背景 ====================
+    (function() {
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const colors = ['rgba(13,148,136,0.3)', 'rgba(45,212,191,0.25)', 'rgba(13,148,136,0.15)'];
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            const count = Math.min(80, Math.floor(canvas.width / 20));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    radius: Math.random() * 2 + 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                });
+            }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        draw();
+    })();
+    // ==================== 滚动进度条 ====================
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        scrollProgress.style.width = progress + '%';
+    });
+    // ==================== FAQ 手风琴 ====================
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item, index) => {
+        const question = item.querySelector('.faq-question');
+        question.addEventListener('click', function() {
+            const isOpen = item.classList.contains('open');
+            faqItems.forEach(i => i.classList.remove('open'));
+            if (!isOpen) {
+                item.classList.add('open');
+            }
+        });
+    });
+    // ==================== 相关资讯动态生成 ====================
+    const newsData = [{
+        title: '苦力怕论坛全新版本上线，解锁更多互动玩法',
+        excerpt: '本次更新新增个性化主页、勋章系统及更高效的资源检索功能，为玩家带来更流畅的社区体验。',
+        date: '2026-01-24'
+    }, {
+        title: '我的世界最新版本更新内容速览与解析',
+        excerpt: '新版本带来了全新生物群系、方块类型及性能优化，玩家热议的考古系统也迎来了重大调整。',
+        date: '2026-01-21'
+    }, {
+        title: '论坛年度模组评选活动正式启动，投票开启',
+        excerpt: '数百款优质模组参与角逐，涵盖科技、魔法、冒险等类别，快来为你心仪的模组投上一票吧。',
+        date: '2026-01-18'
+    }, {
+        title: '新手入门常见问题合集，助你快速上手社区',
+        excerpt: '从账号注册、资源下载到社区积分规则，一文解答新玩家最常遇到的各类疑问。',
+        date: '2026-01-15'
+    }, {
+        title: '社区玩家优秀建筑作品展示，创意无限',
+        excerpt: '本周精选三座风格迥异的玩家建筑，包括中世纪城堡、科幻空间站和日式庭院。',
+        date: '2026-01-12'
+    }, {
+        title: '服务器维护通知：1月30日凌晨进行系统升级',
+        excerpt: '为了提供更稳定的服务，平台将于1月30日凌晨2点至5点进行系统维护，期间部分功能可能暂时不可用。',
+        date: '2026-01-08'
+    }];
+    // 按日期倒序排列
+    newsData.sort((a, b) => {
+        return new Date(b.date) - new Date(a.date);
+    });
+    const newsGrid = document.getElementById('newsGrid');
+    newsData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'news-card';
+        card.innerHTML = `
+            <div class="news-date">${item.date}</div>
+            <h3 class="news-title">${item.title}</h3>
+            <p class="news-excerpt">${item.excerpt}</p>
+            <a href="#" class="news-link">查看详情 <i class="fas fa-arrow-right"></i></a>
+        `;
+        newsGrid.appendChild(card);
+    });
+    // ==================== 评论动态生成 ====================
+    const commentSeed = [
+        { user: '苦力怕骑士', tag: '热议', content: '自从发现了苦力怕论坛，我的世界体验完全不一样了，资源太齐全了！' },
+        { user: '末影珍珠酱', tag: '催更', content: '求更新更多红石教程视频啊，已经收藏了全套，每天都在等新内容！' },
+        { user: '红石大师兄', tag: '热门', content: '论坛里的大神实在太强了，看了他们的红石作品我才知道什么叫天外有天。' },
+        { user: '史蒂夫之剑', tag: '观点', content: '我觉得论坛的资源审核机制做得很好，很久没碰到过恶意文件了。' },
+        { user: '下界之星', tag: '好评', content: '关于下界合金装备的攻略特别详细，照着走很快就集齐了一套！' },
+        { user: '像素方块', tag: '热议', content: '新建的服务器人气太旺了，昨晚一起玩到凌晨三点，大家都很友善。' },
+        { user: '绿色破坏者', tag: '讨论', content: '苦力怕这个角色真的经典，论坛里的同人图质量好高！' },
+        { user: 'TNT狂魔', tag: '吐槽', content: '能不能出一个防误触TNT的开关设置？我已经炸了自己家三次了哈哈。' },
+        { user: '烈焰人战队', tag: '热议', content: '模组整合包更新速度快太多了，基本上新版本发布第二天就有人做了。' },
+        { user: '凋零风暴', tag: '好评', content: '凋零骷髅的刷怪塔教程帮了大忙，终于不用满地图跑了。' },
+        { user: '末地传送门', tag: '催更', content: '关注的主播好久没发新视频了，催更！想看末地城探险！' },
+        { user: '附魔金苹果', tag: '讨论', content: '关于附魔优先级的文章写得太好了，终于弄懂了怎么搭配最高效。' },
+        { user: '钻石剑侠', tag: '观点', content: '论坛的环境在同类社区里算很好的，大家讨论问题都很耐心。' },
+        { user: '黑曜石堡垒', tag: '热门', content: '建筑大赛的作品都好震撼，那个中式园林简直绝了。' },
+        { user: '驯龙高手', tag: '热议', content: '看了驯龙教程成功驯服了末影龙（误），其实是龙骑士模组啦哈哈哈。' },
+        { user: '午夜追赶者', tag: '好评', content: '手机端和PC端同步功能很好用，在公司偷偷摸鱼也能签到。' },
+        { user: '工业时代玩家', tag: '讨论', content: '工业模组服的攻略太少了吧，求大神开个教学贴！' },
+        { user: '神秘时代学徒', tag: '热门', content: '神秘时代模组的研究笔记分享链接失效了，能补一下吗？谢谢！' },
+        { user: '建筑大师小王', tag: '热议', content: '发布了我最新建造的中世纪城堡存档，欢迎大家下载参观！' },
+        { user: '村民交易员', tag: '讨论', content: '1.14后的村民交易机制改动真大，论坛的解读帖很及时。' },
+        { user: '掠夺者克星', tag: '好评', content: '全掠夺者塔建造教程视频画质清晰，讲解细致，一次就建好了。' },
+        { user: '海底神殿', tag: '催更', content: '什么时候出海底神殿的探索攻略？我一直不敢去，求指导！' },
+        { user: '紫色雪怪', tag: '热议', content: '新版世界生成太美了，雪山地形配上光影简直是壁纸级画面。' },
+        { user: '山羊魂', tag: '观点', content: '山羊角的掉落率是不是调低了？感觉比以前难刷好多。' },
+        { user: '远古残骸', tag: '热门', content: '远古残骸的获取攻略非常实用，按坐标挖真的好出货！' },
+        { user: '下界合金装备', tag: '好评', content: '论坛出的装备升级路线图一目了然，萌新照着做不会迷茫。' },
+        { user: '蜂窝煤少年', tag: '讨论', content: '关于煤炭和木炭哪个更划算，大家的测试数据真详细！' },
+        { user: '红石中继器', tag: '热议', content: '红石教学帖的电路图讲解太清晰了，终于搞懂了中继器的作用。' },
+        { user: '活塞推手', tag: '催更', content: '求更新粘性活塞的无限延伸教程，之前的视频看不太懂。' },
+        { user: '压力板玩家', tag: '观点', content: '建议在服务器加入领地自动回滚功能，防止熊孩子破坏。' },
+        { user: '云杉木匠', tag: '好评', content: '木材种类的建筑作品展示让我大开眼界，原来云杉木这么好看！' },
+        { user: '丛林神庙', tag: '讨论', content: '请问丛林神庙里那些陷阱到底有多少种触发方式？' },
+        { user: '沙漠神殿', tag: '热议', content: '神殿下面的宝藏有时候是真陷阱，我已经被骗了好多次了！' },
+        { user: '沼泽女巫', tag: '热门', content: '微弱药水的合成配方整理帖非常全，感谢楼主整理！' },
+        { user: '冰刺之地', tag: '好评', content: '冰刺之地的截图分享太美了，已经拿来做壁纸了。' },
+        { user: '大型地下室', tag: '讨论', content: '地下基地怎么防止刷怪？亮度不够总是被偷袭。' },
+        { user: '矿车拉力赛', tag: '热门', content: '铁路建设教程很棒，按照教程做了一个环城铁路系统！' },
+        { user: '铁路信号员', tag: '观点', content: '希望论坛可以增加信号系统设计专区，大家交流更方便。' },
+        { user: '木斧开发者', tag: '热议', content: '用论坛的资源包做了一把木斧材质，分享给大家看看效果！' },
+        { user: '命令方块帝', tag: '讨论', content: '命令方块的NBT语法讲解贴简直是雪中送炭，救了我的地图。' },
+        { user: '数据包工程师', tag: '好评', content: '数据包开发的教程深入浅出，跟着做第一个包已经成功加载了！' },
+        { user: '光影水反控', tag: '热门', content: '每个人的光影配置分享帖太实用了，我的渣机也能开光影了。' },
+        { user: '材质包达人', tag: '催更', content: '求更新高清材质包对比评测，想知道哪个最适合低配置电脑。' },
+        { user: '模组整合师', tag: '热议', content: '最新的模组整合包发布帖里包含兼容性列表，很贴心。' },
+        { user: '服务端运维家', tag: '讨论', content: '服务器TimedOut问题折磨我好几天了，论坛的排查指南救了我。' },
+        { user: '联机小伙伴', tag: '好评', content: '和朋友们一起玩论坛的整合包，联机体验非常流畅！' },
+        { user: '单人世界探索', tag: '观点', content: '我觉得单人模式其实也很有意思，论坛的单人挑战活动很棒。' },
+        { user: '创造模式艺术家', tag: '热门', content: '在创造模式下建了一整个城市，感谢论坛的灵感分享帖！' },
+        { user: '生存模式战士', tag: '热议', content: '极限模式死亡十次了，每次都被小白阴死，求大佬支招！' },
+        { user: '极限模式勇者', tag: '催更', content: '求极限模式通关实录系列，看看大佬是怎么活到100天的！' }
+    ];
+    // 生成近30天随机时间戳
+    function randomDateIn30Days() {
+        const now = new Date();
+        const daysAgo = Math.floor(Math.random() * 30);
+        const hours = Math.floor(Math.random() * 24);
+        const minutes = Math.floor(Math.random() * 60);
+        now.setDate(now.getDate() - daysAgo);
+        now.setHours(hours, minutes, 0, 0);
+        return now;
+    }
+    function formatDate(date) {
+        const d = new Date(date);
+        return d.getFullYear() + '-' +
+            String(d.getMonth() + 1).padStart(2, '0') + '-' +
+            String(d.getDate()).padStart(2, '0') + ' ' +
+            String(d.getHours()).padStart(2, '0') + ':' +
+            String(d.getMinutes()).padStart(2, '0');
+    }
+    // 构建评论数组
+    const comments = commentSeed.map(item => {
+        return {
+            user: item.user,
+            tag: item.tag,
+            content: item.content,
+            likes: Math.floor(Math.random() * 1000),
+            replies: Math.floor(Math.random() * 50),
+            date: randomDateIn30Days()
+        };
+    });
+    // 按日期降序排序
+    comments.sort((a, b) => b.date - a.date);
+    // 渲染评论列表
+    const commentList = document.getElementById('commentList');
+    function renderComments() {
+        let html = '';
+        comments.forEach((item, idx) => {
+            const avatar = item.user.charAt(0);
+            html += `
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <div class="comment-user">
+                            <div class="comment-avatar">${avatar}</div>
+                            <span class="comment-username">${item.user}</span>
+                        </div>
+                        <span class="comment-time">${formatDate(item.date)}</span>
+                    </div>
+                    <div class="comment-tag-row">
+                        <span class="comment-tag"><i class="fas fa-tag"></i> ${item.tag}</span>
+                    </div>
+                    <p class="comment-content">${item.content}</p>
+                    <div class="comment-footer">
+                        <button class="comment-reply-btn"><i class="fas fa-reply"></i> 回复</button>
+                        <div class="comment-stats">
+                            <span><i class="fas fa-thumbs-up"></i> ${item.likes}</span>
+                            <span><i class="fas fa-comment"></i> ${item.replies}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        commentList.innerHTML = html;
+    }
+    renderComments();
+    // ==================== 发布留言 ====================
+    function submitComment() {
+        const nickname = document.getElementById('commentNickname').value.trim();
+        const content = document.getElementById('commentContent').value.trim();
+        if (!nickname || !content) {
+            showToast('请先填写昵称和留言内容');
+            return;
+        }
+        const newComment = {
+            user: nickname,
+            tag: '热议',
+            content: content,
+            likes: Math.floor(Math.random() * 100),
+            replies: 0,
+            date: new Date()
+        };
+        comments.unshift(newComment);
+        renderComments();
+        document.getElementById('commentNickname').value = '';
+        document.getElementById('commentContent').value = '';
+        showToast('留言发布成功');
+        // 滚动到评论列表顶部
+        const listWrap = document.querySelector('.comment-list-wrap');
+        listWrap.scrollTop = 0;
+    }
+    // ==================== Toast ====================
+    function showToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2200);
+    }
+</script>
+</body>
+</html>
